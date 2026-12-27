@@ -12,8 +12,9 @@ public enum SlotListMode { ListedSlotsAreValid, ListedSlotsAreInvalid }
 public class Settings
 {
     public SlotListMode BodySlotMode = SlotListMode.ListedSlotsAreValid;
-    public string BodySlots = "30;31;32;33;37;39;42;46";
+    public string BodySlots = "30;31;32;33;35;37;39;42;46";
     public KeywordAction MagicDisallowEnchanting = KeywordAction.LeaveUnchanged;
+    public bool OnlyChangeKeywordWhenArmorRatingChanges = true;
 }
 
 public class Program
@@ -43,6 +44,9 @@ public class Program
         foreach (var armor in state.LoadOrder.PriorityOrder.Armor().WinningOverrides())
         {
             if (((uint)(armor.BodyTemplate?.FirstPersonFlags ?? 0) & valid) != 0)
+                continue;
+
+            if (config.OnlyChangeKeywordWhenArmorRatingChanges && armor.ArmorRating == 0)
                 continue;
 
             var hasKeyword = armor.Keywords?.Any(k => k.FormKey == keyword) == true;
