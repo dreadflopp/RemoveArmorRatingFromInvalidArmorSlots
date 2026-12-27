@@ -7,10 +7,12 @@ namespace Removearmorratingforinvalidbodyslots;
 
 public enum KeywordAction { LeaveUnchanged, Add, Remove }
 
+public enum SlotListMode { ListedSlotsAreValid, ListedSlotsAreInvalid }
+
 public class Settings
 {
-    public bool ListedSlotsAreValid = true;
-    public List<int> BodySlots = [30, 31, 32, 33, 37, 39, 42, 46];
+    public SlotListMode BodySlotMode = SlotListMode.ListedSlotsAreValid;
+    public string BodySlots = "30;31;32;33;37;39;42;46";
     public KeywordAction MagicDisallowEnchanting = KeywordAction.LeaveUnchanged;
 }
 
@@ -29,14 +31,14 @@ public class Program
     {
         var config = settings.Value;
         uint listed = 0;
-        foreach (var slot in config.BodySlots)
+        foreach (var entry in config.BodySlots.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
         {
-            if (slot < 30 || slot > 61)
-                throw new ArgumentOutOfRangeException(nameof(config.BodySlots), slot, "Expected a slot from 30 to 61.");
+            if (!int.TryParse(entry, out var slot) || slot is < 30 or > 61)
+                throw new ArgumentOutOfRangeException(nameof(config.BodySlots), entry, "Enter slots from 30 to 61 separated by semicolons.");
             listed |= 1u << (slot - 30);
         }
 
-        var invalid = config.ListedSlotsAreValid ? ~listed : listed;
+        var invalid = config.BodySlotMode == SlotListMode.ListedSlotsAreValid ? ~listed : listed;
         var keyword = FormKey.Factory("0C27BD:Skyrim.esm");
         foreach (var armor in state.LoadOrder.PriorityOrder.Armor().WinningOverrides())
         {
