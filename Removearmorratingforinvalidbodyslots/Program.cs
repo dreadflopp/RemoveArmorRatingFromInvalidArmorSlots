@@ -12,7 +12,7 @@ public enum SlotListMode { ListedSlotsAreValid, ListedSlotsAreInvalid }
 public class Settings
 {
     public SlotListMode BodySlotMode = SlotListMode.ListedSlotsAreValid;
-    public string BodySlots = "30;31;32;33;35;37;39;42;46";
+    public string BodySlots = "30;31;32;33;35;36;37;39;42;45;46;61";
     public KeywordAction MagicDisallowEnchanting = KeywordAction.LeaveUnchanged;
     public bool OnlyChangeKeywordWhenArmorRatingChanges = true;
 }
