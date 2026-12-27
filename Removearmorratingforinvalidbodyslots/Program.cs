@@ -38,11 +38,11 @@ public class Program
             listed |= 1u << (slot - 30);
         }
 
-        var invalid = config.BodySlotMode == SlotListMode.ListedSlotsAreValid ? ~listed : listed;
+        var valid = config.BodySlotMode == SlotListMode.ListedSlotsAreValid ? listed : ~listed;
         var keyword = FormKey.Factory("0C27BD:Skyrim.esm");
         foreach (var armor in state.LoadOrder.PriorityOrder.Armor().WinningOverrides())
         {
-            if (((uint)(armor.BodyTemplate?.FirstPersonFlags ?? 0) & invalid) == 0)
+            if (((uint)(armor.BodyTemplate?.FirstPersonFlags ?? 0) & valid) != 0)
                 continue;
 
             var hasKeyword = armor.Keywords?.Any(k => k.FormKey == keyword) == true;

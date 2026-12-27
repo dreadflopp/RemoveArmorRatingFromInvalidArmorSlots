@@ -1,8 +1,8 @@
 {
   "Nickname": "Remove Armor Rating for Invalid Body Slots",
   "Visibility": "Visible",
-  "OneLineDescription": "Sets armor rating to zero when an item uses any invalid body slot.",
-  "LongDescription": "Sets armor rating to zero when an item uses any invalid body slot.",
+  "OneLineDescription": "Sets armor rating to zero when an item has no valid body slots.",
+  "LongDescription": "Sets armor rating to zero when an item has no valid body slots.",
   "PreferredAutoVersioning": "Default",
   "RequiredMods": [
     "Skyrim.esm"
